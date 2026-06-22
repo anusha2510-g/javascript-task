@@ -55,3 +55,23 @@ function spiralMatrix(n) {
 
 console.log("\n--- 2. Spiral Matrix Output (N=3) ---");
 spiralMatrix(3).forEach(row => console.log(row.join(' ')));
+
+// ========================================================
+// 3. Sequential async loop
+// ========================================================
+
+const ids = [1, 2, 3, 4, 5];
+
+async function fetchUsersSequentially() {
+  for (const id of ids) {
+    try {
+      const response = await fetch(`https://jsonplaceholder.typicode.com/users/${id}`);
+      const data = await response.json();
+      console.log(data);
+    } catch (error) {
+      console.error(error);
+    }
+  }
+}
+
+fetchUsersSequentially();
